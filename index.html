@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ClockChic | كلاكشيك — ساعات أنيقة بطابع عصري</title>
+  <meta name="description" content="كلاكشيك (ClockChic): متجر ساعات عصرية، تصميم أنيق ودفع عبر واتساب. خصومات حصرية وكوبونات من لوحة التحكم. الآن مع رفع صور المنتجات من جهازك وإدارة قوائم الفئات." />
+  <meta property="og:title" content="ClockChic | كلاكشيك" />
+  <meta property="og:description" content="ساعات أنيقة • شحن سريع • تأكيد الطلب عبر واتساب" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0ea5ea">
+  
+  <!-- Google Fonts (Arabic friendly) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root{
+      --bg-1:#0f172a; /* slate-900 */
+      --bg-2:#0b1220;
+      --brand-1:#0ea5ea; /* sky-500 */
+      --brand-2:#22d3ee; /* cyan-400 */
+      --accent:#00f5d4;  /* neon mint */
+      --text:#e5e7eb;    /* gray-200 */
+      --muted:#94a3b8;   /* slate-400 */
+      --card:#0b1220aa;  /* glass */
+      --glass: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.18);
+      --danger:#ef4444;
+      --ok:#10b981;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;background: radial-gradient(1200px 600px at 80% -10%, rgba(34,211,238,.15), transparent 60%),
+                                    radial-gradient(900px 500px at 10% 10%, rgba(14,165,233,.18), transparent 55%),
+                                    linear-gradient(180deg, var(--bg-1), var(--bg-2));
+              color:var(--text); font-family:'Cairo', system-ui, -apple-system, Segoe UI, Roboto, sans-serif}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:1.2rem}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:20;backdrop-filter: blur(10px); background: linear-gradient( to left, rgba(14,165,233,.12), rgba(34,211,238,.08) ); border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .brand{display:flex;align-items:center;gap:.75rem;font-weight:800;letter-spacing:.3px}
+    .brand .logo{width:38px;height:38px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand-1),var(--brand-2));border-radius:11px;box-shadow:0 10px 25px rgba(34,211,238,.25)}
+    .brand span{font-size:1.15rem}
+    .nav-links{display:flex;gap:1.1rem}
+    .nav-links a{color:var(--muted);padding:.5rem .75rem;border-radius:10px}
+    .nav-links a:hover{color:var(--text);background:var(--glass)}
+    .actions{display:flex;align-items:center;gap:.5rem}
+    .btn{border:1px solid var(--border);background:var(--glass);color:var(--text);padding:.55rem .9rem;border-radius:12px;cursor:pointer;transition:.2s ease;display:inline-flex;align-items:center;gap:.5rem}
+    .btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.12)}
+    .btn.primary{border:0;background:linear-gradient(135deg,var(--brand-1),var(--brand-2)); color:#00202a; font-weight:800}
+
+    /* Hero */
+    .hero{padding:4rem 0 2rem}
+    .hero-grid{display:grid;grid-template-columns: 1.2fr .8fr; gap:2rem; align-items:center}
+    .badge{display:inline-flex;gap:.45rem;align-items:center;padding:.35rem .6rem;border-radius:999px;border:1px solid var(--border);background:var(--glass);color:var(--accent);font-weight:700;font-size:.85rem}
+    h1{margin:.6rem 0 1rem;font-size:2.2rem;line-height:1.3}
+    .lead{color:var(--muted);font-size:1.05rem}
+    .hero-card{position:relative;border:1px solid var(--border);background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); padding:1rem;border-radius:18px;overflow:hidden}
+    .hero-card::after{content:''; position:absolute; inset:-1px; border-radius:18px; background: radial-gradient(600px 200px at 80% -10%, rgba(0,245,212,.12), transparent 40%)}
+    .glass{backdrop-filter: blur(6px)}
+
+    /* Product Grid */
+    #shop{padding:2.5rem 0}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+    .card{border:1px solid var(--border);background:var(--glass);border-radius:16px;overflow:hidden;position:relative}
+    .card .img-wrap{background:linear-gradient(135deg, rgba(14,165,233,.15), rgba(34,211,238,.12));aspect-ratio: 4/3; display:grid;place-items:center}
+    .card img{max-width:100%;max-height:100%;filter: drop-shadow(0 15px 25px rgba(0,0,0,.35))}
+    .card .content{padding:1rem}
+    .title{font-weight:800}
+    .price{color:#bfefff;font-weight:700}
+    .muted{color:var(--muted);font-size:.92rem}
+    .chip{display:inline-flex;align-items:center;padding:.2rem .55rem;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.06);font-size:.8rem}
+    .card .row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.8rem}
+    .card .btn{width:100%;justify-content:center}
+
+    /* Filter bar */
+    .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1rem}
+    .filter{padding:.3rem .65rem;border-radius:999px;border:1px solid var(--border);background:var(--glass);cursor:pointer;font-size:.9rem}
+    .filter.active{background:linear-gradient(135deg, rgba(14,165,233,.18), rgba(34,211,238,.12));color:#00202a}
+
+    /* Cart Drawer */
+    .cart-fab{position:fixed;bottom:18px;left:18px;z-index:15}
+    .fab{position:relative}
+    .fab .count{position:absolute;top:-8px;right:-8px;background:var(--danger);color:#fff;border-radius:999px;font-size:.75rem;font-weight:800;padding:.1rem .45rem;border:2px solid #03141c}
+    .drawer{position:fixed;top:0;right:-420px;width:400px;max-width:92vw;height:100%;background:#071019; border-left:1px solid var(--border);box-shadow: -10px 0 35px rgba(0,0,0,.35);transition:.3s ease;z-index:30;display:flex;flex-direction:column}
+    .drawer.open{right:0}
+    .drawer header{position:sticky;top:0;background:transparent;backdrop-filter:none;border-bottom:1px solid var(--border)}
+    .drawer .body{padding:1rem;overflow:auto;flex:1}
+    .cart-item{display:grid;grid-template-columns:60px 1fr auto;gap:.7rem;align-items:center;padding:.6rem 0;border-bottom:1px dashed var(--border)}
+    .cart-item img{width:60px;height:60px;object-fit:cover;border-radius:10px}
+    .qty{display:inline-flex;align-items:center;gap:.35rem}
+    .qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--border);background:var(--glass);color:var(--text)}
+    .totals{border-top:1px solid var(--border);padding-top:.8rem;margin-top:.8rem}
+    input[type=text], input[type=number], input[type=date], input[type=file], select, textarea{width:100%;padding:.6rem .7rem;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--text)}
+
+    /* Admin */
+    .admin-trigger{cursor:pointer}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:40}
+    .modal.open{display:flex}
+    .modal .panel{width:min(980px,96vw);max-height:90vh;overflow:auto;background:#08131d;border:1px solid var(--border);border-radius:18px;padding:1rem}
+    .tabs{display:flex;gap:.5rem;margin:.6rem 0 1rem}
+    .tab{padding:.45rem .8rem;border-radius:10px;border:1px solid var(--border);background:var(--glass);cursor:pointer}
+    .tab.active{background:linear-gradient(135deg, rgba(14,165,233,.18), rgba(34,211,238,.12));color:#00202a}
+    .table{width:100%;border-collapse:collapse}
+    .table th,.table td{border-bottom:1px dashed var(--border);padding:.55rem;text-align:right}
+    .thumb{width:42px;height:42px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
+    .empty{color:var(--muted);text-align:center;padding:1rem}
+
+    /* Footer */
+    footer{border-top:1px solid var(--border);background:linear-gradient( to right, rgba(14,165,233,.05), rgba(34,211,238,.05) ); margin-top:2.2rem}
+    .social{display:flex;gap:.6rem;align-items:center}
+    .social a{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;border:1px solid var(--border);background:var(--glass)}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid{grid-template-columns: repeat(2, minmax(0, 1fr));}
+    }
+    @media (max-width: 620px){
+      .grid{grid-template-columns: 1fr}
+      h1{font-size:1.7rem}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand" aria-label="ClockChic Home">
+        <div class="logo" aria-hidden="true">
+          <!-- Simple Watch SVG -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="7.5" stroke="#001318" stroke-width="1.2" fill="white"/>
+            <path d="M12 6.5V12l3.5 2" stroke="#0ea5ea" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span>كلاكشيك <small style="color:var(--muted);font-weight:600">ClockChic</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#shop">الساعات</a>
+        <a href="#offers">العروض</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+      <div class="actions">
+        <button class="btn admin-trigger" title="لوحة التحكم">لوحة التحكم</button>
+        <button class="btn primary" onclick="document.querySelector('.drawer').classList.add('open')">السلة</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">⚡️ جديدنا: تشكيلة 2026</div>
+          <h1>ساعات أنيقة بتفاصيل عصرية — <span style="background:linear-gradient(135deg,var(--brand-1),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">كلاكشيك</span></h1>
+          <p class="lead">اختيارات منتقاة بعناية، خامات ممتازة، وضمان استبدال. أكمل طلبك مباشرة عبر واتساب مع فاتورة مُفصّلة.</p>
+          <div style="display:flex;gap:.6rem;margin-top:1rem">
+            <a href="#shop" class="btn primary">تسوّق الآن</a>
+            <a href="#offers" class="btn">اكتشف العروض</a>
+          </div>
+        </div>
+        <div class="hero-card glass">
+          <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?q=80&w=960&auto=format&fit=crop" alt="ساعة يد أنيقة" style="width:100%;border-radius:12px;aspect-ratio: 4/3; object-fit:cover"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop -->
+    <section id="shop">
+      <div class="container">
+        <div class="section-title">
+          <h2 style="margin:0">تشكيلة الساعات</h2>
+          <div class="muted">إدارة الفئات والصور من لوحة التحكم</div>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="filters" id="filters">
+          <!-- populated by JS -->
+        </div>
+
+        <div id="productGrid" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- Offers / Banner -->
+    <section id="offers">
+      <div class="container">
+        <div class="hero-card glass" style="display:flex;align-items:center;gap:1rem">
+          <div style="flex:1">
+            <h3 style="margin:.2rem 0">⚙️ عروض وخصومات</h3>
+            <p class="muted" id="bannerText">استخدم كود الخصم الذي يرسله لك المتجر لتحصل على سعر أفضل.</p>
+          </div>
+          <div style="display:flex;gap:.6rem">
+            <a href="#shop" class="btn">ابدأ التسوق</a>
+            <button class="btn" onclick="document.querySelector('.drawer').classList.add('open')">أدخل كود خصم</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Social -->
+    <section id="contact" style="padding:2rem 0 0">
+      <div class="container">
+        <div class="hero-card glass">
+          <div style="display:grid;grid-template-columns:1fr 1fr; gap:1rem; align-items:center">
+            <div>
+              <h3 style="margin:.2rem 0">💬 تواصل سريع</h3>
+              <p class="muted">للاستفسار أو الطلبات الخاصة راسلنا على واتساب: <a href="https://wa.me/201000045821" target="_blank" rel="noopener" style="color:#bfefff">201000045821+</a></p>
+            </div>
+            <div class="social" style="justify-content:flex-end">
+              <a href="https://www.facebook.com/share/1A9FYCqeq8/" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
+                <!-- Facebook SVG -->
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06C2 17.08 5.66 21.21 10.44 22v-7.03H7.9v-2.91h2.54V9.79c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.62.77-1.62 1.56v1.86h2.76l-.44 2.91h-2.32V22C18.34 21.21 22 17.08 22 12.06Z" fill="#bfefff"/></svg>
+              </a>
+              <a href="https://www.tiktok.com/@b5k.a" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok">
+                <!-- TikTok SVG -->
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.5 3h2.2c.33 2.02 1.7 3.64 3.9 3.86V9c-1.62.06-3.05-.46-4.4-1.5v6.6a5.85 5.85 0 1 1-5.8-5.86c.49 0 .97.07 1.42.2V10a3.56 3.56 0 1 0 2.68 3.43V3Z" fill="#bfefff"/></svg>
+              </a>
+              <a href="https://www.instagram.com/b5k.a" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+                <!-- Instagram SVG -->
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#bfefff"/><circle cx="12" cy="12" r="4.2" stroke="#bfefff"/><circle cx="17.2" cy="6.8" r="1" fill="#bfefff"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="cartDrawer" aria-label="Cart">
+    <header class="container" style="display:flex;align-items:center;justify-content:space-between;padding:.9rem 1rem">
+      <strong>🛒 سلة المشتريات</strong>
+      <button class="btn" onclick="document.querySelector('.drawer').classList.remove('open')">إغلاق</button>
+    </header>
+    <div class="body">
+      <div id="cartItems"></div>
+
+      <div class="totals">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span class="muted">المجموع الفرعي</span>
+          <strong id="subTotal">0</strong>
+        </div>
+        <div style="display:flex;align-items:center;gap:.5rem;margin:.6rem 0">
+          <input type="text" id="couponInput" placeholder="أدخل كود خصم"/>
+          <button class="btn" id="applyCouponBtn">تطبيق</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span class="muted">الخصم</span>
+          <strong id="discountAmount">0</strong>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:.4rem">
+          <span>الإجمالي</span>
+          <strong id="grandTotal" style="color:#bfefff;font-size:1.1rem">0</strong>
+        </div>
+      </div>
+
+      <div style="margin-top:1rem;display:grid;gap:.6rem">
+        <textarea id="notes" rows="3" placeholder="ملاحظات للطلب (مثلاً: المقاس/اللون/العنوان)"></textarea>
+        <button class="btn primary" id="checkoutBtn">تأكيد الطلب على واتساب</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Floating Cart Button -->
+  <div class="cart-fab">
+    <button class="btn primary fab" onclick="document.querySelector('.drawer').classList.add('open')">
+      <span>السلة</span>
+      <span class="count" id="cartCount">0</span>
+    </button>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="modal" id="adminModal" aria-hidden="true">
+    <div class="panel">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <strong>لوحة التحكم — كلاكشيك</strong>
+        <button class="btn" onclick="toggleAdmin(false)">إغلاق</button>
+      </div>
+      <div id="adminLogin">
+        <p class="muted">أدخل كلمة المرور للوصول إلى إدارة المنتجات وأكواد الخصم</p>
+        <div style="display:grid;grid-template-columns:1fr auto; gap:.6rem">
+          <input type="password" id="adminPass" placeholder="كلمة المرور"/>
+          <button class="btn primary" onclick="adminAuth()">دخول</button>
+        </div>
+        <p class="muted" style="margin-top:.5rem">تلميح: الكلمة تم ضبطها حسب طلبك.</p>
+      </div>
+
+      <div id="adminArea" style="display:none">
+        <div class="tabs">
+          <button class="tab active" data-tab="products">المنتجات</button>
+          <button class="tab" data-tab="discounts">أكواد الخصم</button>
+          <button class="tab" data-tab="ui">الواجهة</button>
+        </div>
+
+        <!-- Products Tab -->
+        <div class="tab-pane" id="tab-products">
+          <h3 style="margin:.2rem 0">إضافة/تحديث منتج</h3>
+          <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:.6rem;align-items:end">
+            <input id="pName" type="text" placeholder="اسم المنتج (مثال: ساعة كلاكشيك كلاسيك)"/>
+            <input id="pPrice" type="number" placeholder="السعر (EGP)"/>
+            <select id="pCat">
+              <option value="smart">ساعات سمارت</option>
+              <option value="sports">ساعات رياضية</option>
+              <option value="casual">ساعات كاجوال</option>
+              <option value="men">ساعات رجالي</option>
+              <option value="women">ساعات حريمي</option>
+              <option value="classic">ساعات كلاسيك</option>
+            </select>
+            <label class="btn" style="cursor:pointer;justify-content:center;position:relative">
+              <input id="pImgFile" type="file" accept="image/*" style="opacity:0;position:absolute;inset:0;cursor:pointer"/>
+              📷 رفع صورة
+            </label>
+            <label style="display:flex;align-items:center;gap:.4rem">
+              <input id="pFeatured" type="checkbox"/> الأكثر طلبًا
+            </label>
+            <button class="btn primary" onclick="addProduct()">إضافة</button>
+          </div>
+
+          <small class="muted">* الصور تُحفظ محليًا بصيغة Base64 داخل المتصفح. للاستخدام التجاري الكبير يُفضل تخزينها على سيرفر.</small>
+
+          <h4 style="margin:1rem 0 .4rem">قائمة المنتجات</h4>
+          <table class="table" id="adminProductsTable">
+            <thead><tr><th>#</th><th>صورة</th><th>الاسم</th><th>الفئة</th><th>مطلوب</th><th>السعر</th><th>إجراءات</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="empty" id="noProducts" style="display:none">لا توجد منتجات بعد</div>
+        </div>
+
+        <!-- Discounts Tab -->
+        <div class="tab-pane" id="tab-discounts" style="display:none">
+          <h3 style="margin:.2rem 0">إضافة كود خصم</h3>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem">
+            <input id="dCode" type="text" placeholder="الكود (مثال: CHIC10)"/>
+            <select id="dType">
+              <option value="percent">نسبة %</option>
+              <option value="fixed">قيمة ثابتة</option>
+            </select>
+            <input id="dValue" type="number" placeholder="القيمة"/>
+            <input id="dExpiry" type="date"/>
+            <button class="btn primary" onclick="addDiscount()">إضافة</button>
+          </div>
+          <h4 style="margin:1rem 0 .4rem">الأكواد النشطة</h4>
+          <table class="table" id="adminDiscountsTable">
+            <thead><tr><th>الكود</th><th>النوع</th><th>القيمة</th><th>انتهاء</th><th>إجراءات</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="empty" id="noDiscounts" style="display:none">لا توجد أكواد بعد</div>
+        </div>
+
+        <!-- UI Tab -->
+        <div class="tab-pane" id="tab-ui" style="display:none">
+          <h3 style="margin:.2rem 0">نص العرض (البنر)</h3>
+          <div style="display:grid;grid-template-columns:1fr auto; gap:.6rem">
+            <input id="uiBanner" type="text" placeholder="مثال: خصم 15% على المجموعة الجديدة حتى الجمعة"/>
+            <button class="btn primary" onclick="saveBanner()">حفظ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+      <div>© <span id="year"></span> كلاكشيك • جميع الحقوق محفوظة</div>
+      <div class="social">
+        <a href="https://www.facebook.com/share/1A9FYCqeq8/" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06C2 17.08 5.66 21.21 10.44 22v-7.03H7.9v-2.91h2.54V9.79c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.62.77-1.62 1.56v1.86h2.76l-.44 2.91h-2.32V22C18.34 21.21 22 17.08 22 12.06Z" fill="#bfefff"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@b5k.a" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.5 3h2.2c.33 2.02 1.7 3.64 3.9 3.86V9c-1.62.06-3.05-.46-4.4-1.5v6.6a5.85 5.85 0 1 1-5.8-5.86c.49 0 .97.07 1.42.2V10a3.56 3.56 0 1 0 2.68 3.43V3Z" fill="#bfefff"/></svg>
+        </a>
+        <a href="https://www.instagram.com/b5k.a" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#bfefff"/><circle cx="12" cy="12" r="4.2" stroke="#bfefff"/><circle cx="17.2" cy="6.8" r="1" fill="#bfefff"/></svg>
+        </a>
+        <span class="btn admin-trigger" style="margin-inline-start:.6rem">لوحة التحكم</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ====== Config ======
+    const WHATSAPP_NUMBER = '201000045821'; // without +
+    const CURRENCY = 'EGP';
+    const ADMIN_PASSWORD = 'Aq_1sw2de3fr4gt5'; // ملاحظة: للحماية الحقيقية استخدم خادم (باك إند)
+
+    // Categories map
+    const CATS = [
+      {key:'all', label:'الكل'},
+      {key:'featured', label:'الأكثر طلبًا'},
+      {key:'sports', label:'ساعات رياضية'},
+      {key:'smart', label:'ساعات سمارت'},
+      {key:'casual', label:'ساعات كاجوال'},
+      {key:'men', label:'ساعات رجالي'},
+      {key:'women', label:'ساعات حريمي'},
+      {key:'classic', label:'ساعات كلاسيك'}
+    ];
+
+    // ====== State (LocalStorage) ======
+    const getLS = (k, fallback) => { try{ return JSON.parse(localStorage.getItem(k)) ?? fallback }catch(e){ return fallback } }
+    const setLS = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+    let products = getLS('cc_products', null);
+    if(!products){
+      products = [
+        { id: crypto.randomUUID(), name:'ساعة كلاكشيك كلاسيك', price: 1299, img:'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?q=80&w=800&auto=format&fit=crop', cat:'classic', featured:true },
+        { id: crypto.randomUUID(), name:'ساعة كلاكشيك سمار্ট', price: 1699, img:'https://images.unsplash.com/photo-1524592094714-0f0654e20314?q=80&w=800&auto=format&fit=crop', cat:'smart', featured:false },
+        { id: crypto.randomUUID(), name:'ساعة كلاكشيك رياضية', price: 1199, img:'https://images.unsplash.com/photo-1596079890744-09f3a5d0c1f4?q=80&w=800&auto=format&fit=crop', cat:'sports', featured:true },
+        { id: crypto.randomUUID(), name:'ساعة كاجوال ديلي', price: 899, img:'https://images.unsplash.com/photo-1518559723473-85f90d2cf67e?q=80&w=800&auto=format&fit=crop', cat:'casual', featured:false },
+        { id: crypto.randomUUID(), name:'ساعة رجالي أستيل', price: 1499, img:'https://images.unsplash.com/photo-1519861531473-9200262188bf?q=80&w=800&auto=format&fit=crop', cat:'men', featured:false },
+        { id: crypto.randomUUID(), name:'ساعة نسائية إليجانس', price: 1399, img:'https://images.unsplash.com/photo-1548171916-c0dea1a8dd8b?q=80&w=800&auto=format&fit=crop', cat:'women', featured:false },
+      ];
+      setLS('cc_products', products);
+    }
+    let discounts = getLS('cc_discounts', []);
+    let bannerText = localStorage.getItem('cc_banner') || 'خصومات حصرية عبر أكواد المتجر — تابعنا على السوشيال للمزيد';
+    document.getElementById('bannerText').textContent = bannerText;
+
+    let cart = getLS('cc_cart', []);
+
+    // ====== Filters ======
+    let currentFilter = 'all';
+
+    function renderFilters(){
+      const bar = document.getElementById('filters');
+      bar.innerHTML = '';
+      CATS.forEach(c=>{
+        const b = document.createElement('button');
+        b.className = 'filter' + (currentFilter===c.key?' active':'');
+        b.textContent = c.label;
+        b.addEventListener('click', ()=>{ currentFilter=c.key; renderFilters(); renderProducts(); });
+        bar.appendChild(b);
+      })
+    }
+
+    // ====== Render ======
+    const fmt = n => new Intl.NumberFormat('ar-EG', {style:'currency', currency:CURRENCY}).format(n);
+    const catLabel = key => (CATS.find(c=>c.key===key)||{}).label || '';
+
+    function renderProducts(){
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+      let list = [...products];
+      if(currentFilter==='featured') list = list.filter(p=>p.featured);
+      else if(currentFilter!=='all') list = list.filter(p=>p.cat===currentFilter);
+
+      if(list.length===0){
+        grid.innerHTML = '<div class="empty">لا توجد منتجات بهذه القائمة</div>';
+        return;
+      }
+
+      list.forEach((p)=>{
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="img-wrap"><img alt="${p.name}" src="${p.img}" loading="lazy"></div>
+          <div class="content">
+            <div class="row">
+              <div>
+                <div class="title">${p.name}</div>
+                <div class="muted">${p.featured? 'الأكثر طلبًا • ': ''}${catLabel(p.cat)}</div>
+              </div>
+              <div class="price">${fmt(p.price)}</div>
+            </div>
+            <div class="row" style="margin-top:1rem">
+              <button class="btn" onclick='addToCart("${p.id}")'>أضف للسلة</button>
+              <button class="btn primary" onclick='orderSingle("${p.id}")'>اطلب الآن</button>
+            </div>
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    function saveCart(){ setLS('cc_cart', cart); updateCartCount(); renderCart(); }
+    function updateCartCount(){
+      const c = cart.reduce((a,i)=>a+i.qty,0);
+      document.getElementById('cartCount').textContent = c;
+    }
+
+    function addToCart(id){
+      const p = products.find(x=>x.id===id);
+      const ex = cart.find(x=>x.id===id);
+      if(ex){ ex.qty += 1 } else { cart.push({ id, name:p.name, price:p.price, img:p.img, qty:1 }) }
+      saveCart();
+      document.querySelector('.drawer').classList.add('open');
+    }
+
+    function orderSingle(id){
+      const p = products.find(x=>x.id===id);
+      const line = `مرحبًا، أريد طلب منتج واحد:\n- ${p.name}\n- السعر: ${fmt(p.price)}\n\nالاسم:\nالعنوان:\nطريقة الدفع:`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(line)}`;
+      window.open(url, '_blank');
+    }
+
+    function renderCart(){
+      const wrap = document.getElementById('cartItems');
+      wrap.innerHTML = '';
+      if(cart.length===0){
+        wrap.innerHTML = '<div class="empty">سلتك فارغة</div>';
+        document.getElementById('subTotal').textContent = fmt(0);
+        document.getElementById('discountAmount').textContent = fmt(0);
+        document.getElementById('grandTotal').textContent = fmt(0);
+        return;
+      }
+      let sub = 0;
+      cart.forEach((item, idx)=>{
+        sub += item.price * item.qty;
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML = `
+          <img src="${item.img}" alt="${item.name}">
+          <div>
+            <div class="title">${item.name}</div>
+            <div class="muted">${fmt(item.price)}</div>
+            <div class="qty" style="margin-top:.3rem">
+              <button onclick="decQty(${idx})">−</button>
+              <span>${item.qty}</span>
+              <button onclick="incQty(${idx})">+</button>
+              <button class="btn" style="margin-inline-start:.4rem" onclick="removeItem(${idx})">حذف</button>
+            </div>
+          </div>
+          <div><strong>${fmt(item.price*item.qty)}</strong></div>`;
+        wrap.appendChild(row);
+      });
+      document.getElementById('subTotal').textContent = fmt(sub);
+      const {discountValue, grand} = calcTotals(sub);
+      document.getElementById('discountAmount').textContent = fmt(discountValue);
+      document.getElementById('grandTotal').textContent = fmt(grand);
+    }
+
+    function incQty(i){ cart[i].qty++; saveCart(); }
+    function decQty(i){ cart[i].qty = Math.max(1, cart[i].qty-1); saveCart(); }
+    function removeItem(i){ cart.splice(i,1); saveCart(); }
+
+    function findDiscount(code){
+      const today = new Date();
+      return discounts.find(d=> d.code.toLowerCase()===code.toLowerCase() && (!d.expiry || new Date(d.expiry) >= today));
+    }
+
+    function calcTotals(sub){
+      const code = (document.getElementById('couponInput').value||'').trim();
+      let discountValue = 0;
+      if(code){
+        const d = findDiscount(code);
+        if(d){
+          discountValue = d.type==='percent' ? (sub * (d.value/100)) : Math.min(sub, d.value);
+        }
+      }
+      const grand = Math.max(0, sub - discountValue);
+      return {discountValue, grand};
+    }
+
+    document.getElementById('applyCouponBtn').addEventListener('click', ()=>{
+      renderCart();
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+      if(cart.length===0) return alert('السلة فارغة');
+      const sub = cart.reduce((a,i)=>a + i.price*i.qty, 0);
+      const code = (document.getElementById('couponInput').value||'').trim();
+      const {discountValue, grand} = calcTotals(sub);
+      const notes = (document.getElementById('notes').value||'').trim();
+      const lines = [
+        'مرحبًا، أريد تأكيد الطلب من كلاكشيك:',
+        ...cart.map(i=>`- ${i.name} × ${i.qty} = ${fmt(i.price*i.qty)}`),
+        `\nالمجموع الفرعي: ${fmt(sub)}`,
+        (code?`الكود (${code}): −${fmt(discountValue)}`:'لا يوجد كود خصم'),
+        `الإجمالي: ${fmt(grand)}`,
+        '\nالاسم:',
+        'العنوان:',
+        'طريقة الدفع:',
+        (notes?`\nملاحظات: ${notes}`:'')
+      ];
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank');
+    });
+
+    // ====== Admin ======
+    function toggleAdmin(open){
+      document.getElementById('adminModal').classList.toggle('open', !!open);
+      if(open){
+        const authed = sessionStorage.getItem('cc_admin')==='1';
+        document.getElementById('adminLogin').style.display = authed ? 'none' : 'block';
+        document.getElementById('adminArea').style.display = authed ? 'block' : 'none';
+        if(authed) refreshAdminTables();
+      }
+    }
+    document.querySelectorAll('.admin-trigger').forEach(el=>el.addEventListener('click', ()=>toggleAdmin(true)));
+
+    function adminAuth(){
+      const pass = document.getElementById('adminPass').value;
+      if(pass === ADMIN_PASSWORD){
+        sessionStorage.setItem('cc_admin','1');
+        document.getElementById('adminLogin').style.display='none';
+        document.getElementById('adminArea').style.display='block';
+        refreshAdminTables();
+      } else {
+        alert('كلمة مرور غير صحيحة');
+      }
+    }
+
+    function readFileAsDataURL(file){
+      return new Promise((resolve, reject)=>{
+        const fr = new FileReader();
+        fr.onload = ()=> resolve(fr.result);
+        fr.onerror = reject;
+        fr.readAsDataURL(file);
+      })
+    }
+
+    async function addProduct(){
+      const name = document.getElementById('pName').value.trim();
+      const price = parseFloat(document.getElementById('pPrice').value);
+      const cat = document.getElementById('pCat').value;
+      const featured = document.getElementById('pFeatured').checked;
+      const fileInput = document.getElementById('pImgFile');
+      if(!name || !price || !fileInput.files[0]){ return alert('من فضلك أكمل الاسم والسعر وارفع الصورة'); }
+      const imgDataURL = await readFileAsDataURL(fileInput.files[0]);
+      products.push({ id: crypto.randomUUID(), name, price, img: imgDataURL, cat, featured });
+      setLS('cc_products', products);
+      // reset form
+      document.getElementById('pName').value='';
+      document.getElementById('pPrice').value='';
+      document.getElementById('pFeatured').checked=false;
+      fileInput.value='';
+      renderProducts();
+      refreshAdminTables();
+      alert('تمت إضافة المنتج');
+    }
+
+    function deleteProduct(id){
+      products = products.filter(p=>p.id!==id);
+      setLS('cc_products', products);
+      renderProducts();
+      refreshAdminTables();
+    }
+
+    function refreshAdminTables(){
+      // Products
+      const pt = document.querySelector('#adminProductsTable tbody');
+      pt.innerHTML = '';
+      if(products.length===0){ document.getElementById('noProducts').style.display='block' } else { document.getElementById('noProducts').style.display='none' }
+      products.forEach((p, i)=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${i+1}</td>
+                        <td><img class='thumb' src='${p.img}' alt='${p.name}'/></td>
+                        <td>${p.name}</td>
+                        <td>${catLabel(p.cat)}</td>
+                        <td>${p.featured? '✓' : '—'}</td>
+                        <td>${fmt(p.price)}</td>
+                        <td><button class='btn' onclick='deleteProduct("${p.id}")'>حذف</button></td>`;
+        pt.appendChild(tr);
+      });
+      // Discounts
+      const dt = document.querySelector('#adminDiscountsTable tbody');
+      dt.innerHTML = '';
+      if(discounts.length===0){ document.getElementById('noDiscounts').style.display='block' } else { document.getElementById('noDiscounts').style.display='none' }
+      discounts.forEach((d)=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${d.code}</td><td>${d.type==='percent'?'نسبة %':'قيمة ثابتة'}</td><td>${d.type==='percent'? d.value+'%': fmt(d.value)}</td><td>${d.expiry||'—'}</td><td><button class='btn' onclick='removeDiscount("${d.code}")'>حذف</button></td>`;
+        dt.appendChild(tr);
+      });
+      // UI
+      document.getElementById('uiBanner').value = bannerText;
+    }
+
+    function addDiscount(){
+      const code = document.getElementById('dCode').value.trim();
+      const type = document.getElementById('dType').value;
+      const value = parseFloat(document.getElementById('dValue').value);
+      const expiry = document.getElementById('dExpiry').value || null;
+      if(!code || !value){ return alert('أدخل الكود والقيمة'); }
+      // replace if exists
+      discounts = discounts.filter(x=>x.code.toLowerCase()!==code.toLowerCase());
+      discounts.push({ code, type, value, expiry });
+      setLS('cc_discounts', discounts);
+      document.getElementById('dCode').value = '';
+      document.getElementById('dValue').value = '';
+      document.getElementById('dExpiry').value = '';
+      refreshAdminTables();
+    }
+
+    function removeDiscount(code){
+      discounts = discounts.filter(x=>x.code!==code);
+      setLS('cc_discounts', discounts);
+      refreshAdminTables();
+    }
+
+    function saveBanner(){
+      bannerText = document.getElementById('uiBanner').value.trim() || bannerText;
+      localStorage.setItem('cc_banner', bannerText);
+      document.getElementById('bannerText').textContent = bannerText;
+      alert('تم الحفظ');
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.tab-pane').forEach(p=>p.style.display='none');
+        document.getElementById('tab-'+tab).style.display='block';
+      })
+    });
+
+    // Init
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderFilters();
+    renderProducts();
+    updateCartCount();
+    renderCart();
+  </script>
+</body>
+</html>
